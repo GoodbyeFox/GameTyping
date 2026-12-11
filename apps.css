@@ -1,0 +1,237 @@
+/* =====================================================================
+   《对方正在输入…》 apps.css —— apps.js 的样式（终端、设备管理器、便笺、计算器、
+   winver、时钟浮层、输入法联想、屏保）。全部以 .tya- 开头，不写全局选择器。
+   ===================================================================== */
+.tya-w,.tya-fly,.tya-ime,.tya-sv{
+  --tya-ui:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC","Noto Sans CJK SC",sans-serif;
+  --tya-mono:"Cascadia Mono","Cascadia Code",Consolas,"JetBrains Mono","Sarasa Mono SC","Noto Sans Mono CJK SC","Microsoft YaHei",monospace;
+  --tya-kai:"KaiTi","STKaiti","Kaiti SC","楷体","AR PL UKai CN","Noto Serif SC",serif;
+  --tya-accent:#005fb8;
+}
+.tya-ic{display:inline-flex;flex:none;width:16px;height:16px;font-style:normal}
+.tya-w .tya-ic>svg,.tya-fly .tya-ic>svg{display:block;width:100%;height:100%}
+/* 框架有 .wk button{font:inherit;color:inherit} 与 .wk input{color:#000}（权重 0,1,1）：
+   凡是落在 button / input 上的基础规则，都把类名写两遍抬到 0,2,0 以上，免得被盖掉 */
+.tya-btn.tya-btn{min-width:72px;height:30px;padding:0 16px;border:1px solid rgba(0,0,0,.14);border-bottom-color:rgba(0,0,0,.26);border-radius:4px;background:#fbfbfb;color:#1b1b1b;font:13px var(--tya-ui);cursor:default}
+.tya-btn:hover:not(:disabled){background:#f3f3f3}
+.tya-btn:active:not(:disabled){background:#ececec;color:#5d5d5d}
+.tya-btn:disabled{color:#a0a0a0}
+.tya-btn:focus-visible{outline:2px solid #1b1b1b;outline-offset:1px}
+/* 滚动条：框架是 XP 的 17px 蓝滚动条。新浏览器走 scrollbar-width / scrollbar-color，
+   旧内核走 ::-webkit-scrollbar（权重抬到压过 .wk ::-webkit-scrollbar-button:single-button） */
+.tya-d-tree,.tya-n-g,.tya-fly,.tya-f-ag{scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.34) transparent}
+.tya-w.tya-w ::-webkit-scrollbar,.tya-fly.tya-fly::-webkit-scrollbar,.tya-fly.tya-fly ::-webkit-scrollbar{width:10px;height:10px;background:transparent}
+.tya-w.tya-w ::-webkit-scrollbar-track,.tya-fly.tya-fly::-webkit-scrollbar-track,.tya-fly.tya-fly ::-webkit-scrollbar-track{background:transparent;border:0;box-shadow:none}
+.tya-w.tya-w ::-webkit-scrollbar-thumb,.tya-w.tya-w ::-webkit-scrollbar-thumb:hover,.tya-fly.tya-fly::-webkit-scrollbar-thumb,.tya-fly.tya-fly ::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:6px;background:rgba(0,0,0,.34);background-clip:content-box;box-shadow:none}
+.tya-w.tya-w .tya-t-scr::-webkit-scrollbar-thumb,.tya-w.tya-w .tya-t-scr::-webkit-scrollbar-thumb:hover{background:#5a5a5a;background-clip:content-box}
+.tya-w.tya-w ::-webkit-scrollbar-button:single-button,.tya-fly.tya-fly::-webkit-scrollbar-button:single-button,.tya-fly.tya-fly ::-webkit-scrollbar-button:single-button{display:none;width:0;height:0}
+.tya-w.tya-w ::-webkit-scrollbar-corner{background:transparent}
+/* 焦点环：框架的 .wk :focus-visible 是 XP 的虚线框（0,2,0），这里换成现代样式并把权重抬到 0,3,0 */
+.tya-w.tya-w :focus-visible,.tya-fly.tya-fly :focus-visible,.tya-ime.tya-ime :focus-visible{outline:2px solid #1b1b1b;outline-offset:1px}
+.tya-w.tya-w .tya-term :focus-visible{outline:2px solid #ffffff;outline-offset:-2px}
+.tya-w.tya-w .tya-t-in:focus-visible,.tya-w.tya-w .tya-t-scr:focus-visible,.tya-w.tya-w .tya-calc:focus-visible,.tya-w.tya-w .tya-d-tree:focus-visible,.tya-w.tya-w .tya-n-s input:focus-visible{outline:0}
+.tya-btn.pri{background:var(--tya-accent);border-color:var(--tya-accent);color:#fff}
+.tya-btn.pri:hover:not(:disabled){background:#1a6fc0}
+
+/* ---------------- 终端 ---------------- */
+.tya-w-term .wk-wb{background:#0c0c0c}
+.tya-term{flex:1;min-height:0;display:flex;flex-direction:column;background:#0c0c0c;color:#cccccc;font:14px/1.38 var(--tya-mono);font-variant-ligatures:none}
+.tya-t-tabs{flex:none;display:flex;align-items:flex-end;gap:2px;height:36px;padding:0 6px;background:#202020;user-select:none;-webkit-user-select:none}
+.tya-t-tab{display:flex;align-items:center;gap:8px;height:30px;min-width:150px;max-width:240px;padding:0 4px 0 10px;border-radius:7px 7px 0 0;background:#0c0c0c;color:#fff;font:12px var(--tya-ui)}
+.tya-t-tab span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tya-t-x.tya-t-x,.tya-t-new.tya-t-new,.tya-t-dd.tya-t-dd{flex:none;width:26px;height:26px;padding:0;border:0;border-radius:4px;background:transparent;color:#c8c8c8;font:15px/1 var(--tya-ui);cursor:default}
+.tya-t-new.tya-t-new,.tya-t-dd.tya-t-dd{align-self:center;width:30px;height:28px;font-size:17px}
+.tya-t-x:hover,.tya-t-new:hover,.tya-t-dd:hover{background:rgba(255,255,255,.1);color:#fff}
+.tya-t-scr{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;padding:8px 10px 14px;outline:0;cursor:text;scrollbar-width:thin;scrollbar-color:#4a4a4a transparent}
+.tya-t-out{user-select:text;-webkit-user-select:text}
+.tya-t-l{min-height:1.38em;white-space:pre-wrap;word-break:break-all}
+.tya-t-l.dim{color:#8b8b8b}
+.tya-t-c{display:inline-block;margin-right:1ch;vertical-align:top;white-space:pre}
+.tya-t-c.r{text-align:right}
+.tya-t-c.dirn{color:#3b8eea}
+.tya-t-l.wrap .tya-t-c{white-space:pre-wrap;margin-right:2ch}
+.tya-t-ps{white-space:pre;color:#cccccc}
+.tya-t-line{display:flex;align-items:baseline}
+.tya-t-line[hidden]{display:none}
+/* 镜像层在文档流里（给这一行提供基线，才能和提示符对齐），真正的 input 透明地盖在上面 */
+.tya-t-inw{flex:1;min-width:0;position:relative;display:block}
+.tya-t-mir{display:block;min-height:1.38em;overflow:hidden;white-space:pre;pointer-events:none}
+/* 这四项用 !important：皮肤层若再给 input 上色，真 input 和镜像层会叠出重影 */
+.tya-t-in.tya-t-in{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:0;box-shadow:none;background:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important;font:inherit;letter-spacing:inherit}
+.tya-t-in::selection{background:rgba(255,255,255,.28);color:transparent}
+.tya-t-cur{box-shadow:inset 0 0 0 1px #cccccc}
+.tya-t-line.on .tya-t-cur{box-shadow:none;background:#cccccc;color:#0c0c0c;animation:tya-blink 1.06s steps(1) infinite}
+@keyframes tya-blink{50%{background:transparent;color:inherit}}
+.tya-t-a{color:#3b8eea;text-decoration:underline;cursor:pointer}
+
+/* ---------------- 设备管理器 ---------------- */
+.tya-dev{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;color:#1b1b1b;font:13px/1.4 var(--tya-ui);user-select:none;-webkit-user-select:none}
+.tya-d-tb{flex:none;display:flex;align-items:center;gap:2px;padding:4px 6px;background:#f3f3f3;border-bottom:1px solid #e5e5e5}
+.tya-d-b.tya-d-b{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 7px;border:1px solid transparent;border-radius:4px;background:transparent;color:#1b1b1b;font:12px var(--tya-ui);cursor:default}
+.tya-d-b:hover:not(:disabled){background:#e8e8e8}
+.tya-d-b.on{background:#dcebfb;border-color:#b6d4f5}
+.tya-d-b:disabled{opacity:.38}
+.tya-d-tree{flex:1;min-height:0;overflow:auto;padding:6px 4px;outline:0;transition:opacity .2s}
+.tya-d-tree.busy{opacity:.5;pointer-events:none}
+.tya-d-r{display:flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:4px;white-space:nowrap;cursor:default;color:#1b1b1b}
+.tya-d-r .tya-ic{color:#3c4a5c}
+.tya-d-r.cat{padding-left:24px}
+.tya-d-r.dev{padding-left:60px}
+.tya-d-r.cat:hover,.tya-d-r.dev:hover{background:#eef5fd}
+.tya-d-r.dev.sel{background:#cfe4fa}
+.tya-d-r.ghost,.tya-d-r.ghost .tya-ic{color:#a3a3a3}
+.tya-d-ch{flex:none;width:12px;height:12px;position:relative}
+.tya-d-ch::before{content:"";position:absolute;left:2px;top:2px;width:5px;height:5px;border-right:1.5px solid #5a5a5a;border-bottom:1.5px solid #5a5a5a;transform:rotate(-45deg)}
+.tya-d-ch.on::before{left:3px;top:1px;transform:rotate(45deg)}
+.tya-d-w{flex:none;width:11px;height:11px;margin:8px 0 0 -13px;border-radius:50%;background:#f6c21c;box-shadow:0 0 0 1px #fff;color:#1b1b1b;font:700 9px/11px var(--tya-ui);font-style:normal;text-align:center}
+.tya-d-sb{flex:none;display:flex;align-items:center;gap:8px;padding:5px 10px;background:#f3f3f3;border-top:1px solid #e5e5e5;color:#5a5a5a;font-size:12px}
+.tya-d-sb .tya-ic{color:#9a9a9a}
+.tya-d-tree.busy+.tya-d-sb{background:linear-gradient(90deg,#f3f3f3 0,#dcebfb 50%,#f3f3f3 100%) 0 0/200% 100%;animation:tya-scan 1.1s linear infinite}
+@keyframes tya-scan{to{background-position:-200% 0}}
+.tya-dp{padding:16px 18px 14px;background:#fff;color:#1b1b1b;font:13px/1.55 var(--tya-ui)}
+.tya-dp-h{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid #e5e5e5}
+.tya-dp-h .tya-ic{width:28px;height:28px;color:#3c4a5c}
+.tya-dp-h .tya-ic.ghost{color:#a3a3a3}
+.tya-dp-h b{font-size:14px;font-weight:600}
+.tya-dp-t{border-collapse:collapse;margin:0 0 12px}
+.tya-dp-t td{padding:2px 14px 2px 0;vertical-align:top}
+.tya-dp-t td:first-child{color:#5a5a5a;white-space:nowrap}
+.tya-dp-g>span{display:block;margin-bottom:4px;color:#5a5a5a;font-size:12px}
+.tya-dp-st{min-height:92px;padding:8px 10px;border:1px solid #d9d9d9;border-radius:4px;background:#fafafa;user-select:text;-webkit-user-select:text}
+.tya-dp-b{margin-top:14px;text-align:right}
+
+/* ---------------- 便笺 ---------------- */
+.tya-note{flex:1;min-height:0;display:flex;flex-direction:column;background:#f7f7f7;color:#1b1b1b;font:13px/1.5 var(--tya-ui)}
+.tya-n-h{flex:none;display:flex;align-items:center;gap:10px;padding:12px 14px 6px}
+.tya-n-h b{font-size:20px;font-weight:600}
+.tya-n-sync{flex:1;color:#8a8a8a;font-size:11px}
+.tya-n-add.tya-n-add{width:30px;height:30px;padding:0;border:0;border-radius:4px;background:transparent;color:#1b1b1b;font:22px/1 var(--tya-ui);cursor:default}
+.tya-n-add:hover{background:rgba(0,0,0,.07)}
+.tya-n-s{flex:none;padding:2px 14px 8px}
+.tya-n-s.tya-n-s input{width:100%;height:30px;box-sizing:border-box;padding:0 10px;border:1px solid #e0e0e0;border-bottom-color:#8a8a8a;border-radius:4px;background:#fff;color:#1b1b1b;font:13px var(--tya-ui);outline:0}
+.tya-n-s input:focus{border-bottom:2px solid var(--tya-accent)}
+.tya-n-g{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));grid-auto-rows:max-content;gap:12px;align-content:start;padding:6px 14px 16px}
+.tya-n-c.tya-n-c{position:relative;display:flex;flex-direction:column;min-height:158px;padding:8px 0 0;border:0;border-radius:5px;background:#fff7d1;box-shadow:0 1px 3px rgba(0,0,0,.2);color:#2b2a27;font:inherit;text-align:left;overflow:visible;cursor:default}
+.tya-n-c::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:5px 5px 0 0;background:#fff2ab}
+.tya-n-c.p{background:#ffe4f1}.tya-n-c.p::before{background:#ffcce5}
+.tya-n-c.b{background:#e2f1ff}.tya-n-c.b::before{background:#cde9ff}
+.tya-n-c.g{background:#e4f9e0}.tya-n-c.g::before{background:#cbf1c4}
+.tya-n-c.k{background:#3b3a39;color:#eeeeee}.tya-n-c.k::before{background:#2a2928}
+.tya-n-c.sel{outline:2px solid var(--tya-accent);outline-offset:1px}
+.tya-n-c:hover{box-shadow:0 3px 9px rgba(0,0,0,.24)}
+.tya-n-d{align-self:flex-end;padding:5px 10px 0;font-size:11px;opacity:.58}
+.tya-n-t{padding:4px 13px 14px;white-space:pre-wrap;word-break:break-word;font:16px/1.62 var(--tya-kai)}
+.tya-n-c.odd .tya-n-t{font:13px/1.9 var(--tya-mono);letter-spacing:.04em}
+.tya-n-e{grid-column:1/-1;margin:30px 0;text-align:center;color:#8a8a8a}
+
+/* ---------------- 计算器 ---------------- */
+.tya-calc{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 4px 4px;background:#f3f3f3;color:#1b1b1b;font:14px var(--tya-ui);outline:0;user-select:none;-webkit-user-select:none}
+.tya-c-h{flex:none;display:flex;align-items:center;gap:8px;height:40px;padding:0 4px}
+.tya-c-h b{font-size:18px;font-weight:600}
+.tya-c-m{display:grid;place-items:center;width:34px;height:32px;border-radius:4px;font-size:17px;cursor:default}
+.tya-c-m:hover{background:rgba(0,0,0,.06)}
+.tya-c-top{flex:none;height:20px;padding:0 12px;overflow:hidden;color:#616161;font-size:13px;line-height:20px;text-align:right;white-space:nowrap}
+.tya-c-big{flex:none;height:60px;padding:0 10px;overflow:hidden;font:600 44px/60px var(--tya-ui);text-align:right;white-space:nowrap}
+.tya-c-big.sm{font-size:28px}
+.tya-c-big.xs{font-size:20px}
+.tya-c-say{flex:none;height:22px;padding:0 12px;overflow:hidden;color:#6a6a6a;font-size:12px;line-height:22px;text-align:right;white-space:nowrap;opacity:0}
+.tya-c-say.on{animation:tya-say 1.1s ease-out forwards}
+@keyframes tya-say{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.tya-c-mem{flex:none;display:flex;align-items:center;justify-content:space-around;height:28px;color:#a6a6a6;font-size:12px}
+.tya-c-k{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:2px}
+.tya-c-k.tya-c-k button{min-width:0;padding:0;border:1px solid rgba(0,0,0,.06);border-bottom-color:rgba(0,0,0,.13);border-radius:4px;background:#f9f9f9;color:#1b1b1b;font:15px var(--tya-ui);cursor:default}
+.tya-c-k button.n{background:#fff;font-size:18px}
+.tya-c-k button:hover{background:#f1f1f1}
+.tya-c-k button.n:hover{background:#f6f6f6}
+.tya-c-k button:active{background:#ebebeb;color:#5d5d5d}
+.tya-c-k button.e{background:var(--tya-accent);border-color:var(--tya-accent);color:#fff;font-size:20px}
+.tya-c-k button.e:hover{background:#1a6fc0}
+
+/* ---------------- 关于（winver） ---------------- */
+.tya-ab{padding:16px 26px 16px;background:#fff;color:#1b1b1b;font:13px/1.6 var(--tya-ui)}
+.tya-ab-logo{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 0 14px;color:#2b7de0;font:300 34px/1 var(--tya-ui);white-space:nowrap}
+.tya-ab-logo .tya-ic{width:42px;height:42px}
+.tya-ab-logo small{font-size:18px;opacity:.85}
+.tya-ab hr{margin:0 0 12px;border:0;border-top:1px solid #d9d9d9}
+.tya-ab p{margin:0 0 10px}
+.tya-ab-lic{margin:0 0 18px;padding-left:28px}
+.tya-ab-b{text-align:right}
+
+/* ---------------- 时钟浮层 ---------------- */
+.tya-fly{position:absolute;right:8px;bottom:56px;z-index:9550;box-sizing:border-box;width:min(348px,calc(100vw - 16px));max-height:calc(100% - 70px);overflow:auto;padding:14px 14px 12px;border:1px solid rgba(0,0,0,.12);border-radius:8px;background:rgba(243,243,243,.95);-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4);box-shadow:0 16px 40px rgba(0,0,0,.34);color:#1b1b1b;font:13px/1.45 var(--tya-ui);user-select:none;-webkit-user-select:none;animation:tya-fly .18s ease-out}
+@keyframes tya-fly{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tya-f-time{font:300 28px/1.15 var(--tya-ui);font-variant-numeric:tabular-nums}
+.tya-f-date{color:#5a5a5a}
+.tya-f-left{display:flex;align-items:center;gap:4px;margin:10px 0 12px;padding:8px 10px;border-radius:6px;background:rgba(0,0,0,.045)}
+.tya-f-left b{font-weight:600;font-variant-numeric:tabular-nums}
+.tya-f-left em{margin-left:auto;padding:1px 8px;border-radius:10px;background:rgba(0,0,0,.07);color:#5a5a5a;font-size:11px;font-style:normal}
+.tya-f-cal{padding-top:10px;border-top:1px solid rgba(0,0,0,.08)}
+.tya-f-nav{display:flex;align-items:center;gap:2px;padding:0 2px 6px}
+.tya-f-nav b{flex:1;font-size:14px;font-weight:600}
+.tya-f-nav.tya-f-nav button{width:30px;height:28px;padding:0;border:0;border-radius:4px;background:transparent;color:#3a3a3a;font:13px/1 var(--tya-ui);cursor:default}
+.tya-f-nav button:hover{background:rgba(0,0,0,.07)}
+.tya-f-wk,.tya-f-g{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center}
+.tya-f-wk span{height:26px;line-height:26px;color:#5a5a5a;font-size:12px}
+.tya-f-d.tya-f-d{position:relative;width:38px;height:38px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;color:#1b1b1b;font:13px var(--tya-ui);font-variant-numeric:tabular-nums;cursor:default}
+.tya-f-d.out{color:#a0a0a0}
+.tya-f-d:hover{background:rgba(0,0,0,.07)}
+.tya-f-d.sel{border-color:var(--tya-accent)}
+.tya-f-d.today{background:var(--tya-accent);color:#fff;font-weight:600}
+.tya-f-d.today.sel{box-shadow:inset 0 0 0 2px #f3f3f3}
+.tya-f-d.ev::after{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--tya-accent)}
+.tya-f-d.out.ev::after{background:#a0a0a0}
+.tya-f-d.today.ev::after{background:#fff}
+/* 高度固定：浮层贴底，日程区一变高，日历格就会上移、指针换格，悬停会来回抖 */
+.tya-f-ag{box-sizing:border-box;height:92px;overflow:hidden auto;margin-top:8px;padding:8px 4px 2px;border-top:1px solid rgba(0,0,0,.08)}
+.tya-f-ag b{display:block;font-weight:600}
+.tya-f-ag p{margin:2px 0 0;color:#7a7a7a}
+.tya-f-ag ul{margin:4px 0 0;padding:0;list-style:none}
+.tya-f-ag li{display:flex;align-items:baseline;gap:8px;padding:2px 0}
+.tya-f-ag li i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--tya-accent);transform:translateY(-1px)}
+.tya-f-ag li span{font-size:14px}
+.tya-f-ag li.blank span{color:#9a9a9a}
+.tya-f-ag li small{margin-left:auto;color:#7a7a7a;font-size:11px;text-align:right}
+.tya-f-wx{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px;border:1px solid rgba(0,0,0,.06);border-radius:6px;background:rgba(255,255,255,.8)}
+.tya-f-wx .tya-ic{width:30px;height:30px;color:#8a8a8a}
+.tya-f-wx div{flex:1;min-width:0}
+.tya-f-wx b{display:block;font-size:12px;font-weight:400;color:#5a5a5a}
+.tya-f-wx span{display:block;font-size:14px}
+.tya-f-wx small{display:block;color:#8a8a8a;font-size:11px}
+.tya-f-wx .tya-btn{min-width:0;height:28px;padding:0 12px}
+
+/* ---------------- 输入法联想 ---------------- */
+.tya-ime{position:fixed;z-index:2147470000;padding:5px 6px 5px;border:1px solid rgba(0,0,0,.14);border-radius:8px;background:#fdfdfd;box-shadow:0 6px 18px rgba(0,0,0,.24);color:#1b1b1b;font:14px var(--tya-ui);user-select:none;-webkit-user-select:none;animation:tya-fly .12s ease-out}
+.tya-ime-c{display:flex;gap:2px}
+.tya-ime-c.tya-ime-c button{display:inline-flex;align-items:baseline;gap:5px;height:30px;padding:0 9px;border:0;border-radius:5px;background:transparent;color:#1b1b1b;font:15px var(--tya-ui);white-space:nowrap;cursor:default}
+.tya-ime-c button:first-child{color:var(--tya-accent);font-weight:600}
+.tya-ime-c button:hover{background:#e9f1fb}
+.tya-ime-c i{color:#8a8a8a;font:11px var(--tya-ui);font-style:normal}
+.tya-ime-s{margin-top:4px;padding:4px 5px 0;border-top:1px solid #ececec;color:#8a8a8a;font-size:11px;white-space:nowrap}
+
+/* ---------------- 屏保 ---------------- */
+.tya-sv{position:fixed;inset:0;z-index:2147470500;overflow:hidden;background:#000;cursor:none;opacity:1;transition:opacity .25s;animation:tya-sv-in 1.4s ease-out}
+.tya-sv.out{opacity:0}
+@keyframes tya-sv-in{from{opacity:0}to{opacity:1}}
+.tya-sv-x{position:absolute;left:0;top:0;animation:tya-sv-x 53s linear -11s infinite alternate}
+.tya-sv-y{padding:26px 32px;text-align:center;white-space:nowrap;color:#9fc3ff;animation:tya-sv-y 37s linear -6s infinite alternate,tya-sv-c 28s linear infinite}
+.tya-sv-y b{display:block;padding-left:.34em;font:200 clamp(32px,6vw,76px)/1.2 var(--tya-ui);letter-spacing:.34em;text-shadow:0 0 28px currentColor}
+.tya-sv-y small{display:block;margin-top:12px;padding-left:.4em;font:12px var(--tya-ui);letter-spacing:.4em;opacity:.45}
+@keyframes tya-sv-x{from{transform:translateX(0)}to{transform:translateX(calc(100vw - 100%))}}
+@keyframes tya-sv-y{from{transform:translateY(0)}to{transform:translateY(calc(100vh - 100%))}}
+@keyframes tya-sv-c{0%,100%{color:#9fc3ff}33%{color:#e6d5a8}66%{color:#d9b8d8}}
+
+@media (prefers-reduced-motion:reduce){
+  .tya-sv,.tya-fly,.tya-ime{animation:none}
+  .tya-sv-x{left:50%;top:50%;transform:translate(-50%,-50%);animation:none}
+  .tya-sv-y{animation:none}
+  .tya-t-line.on .tya-t-cur{animation:none}
+  .tya-c-say.on{animation:none;opacity:1}
+  .tya-d-tree.busy+.tya-d-sb{animation:none}
+}
+@media (max-width:760px){
+  .tya-term{font-size:12px}
+  .tya-t-tab{min-width:110px}
+  .tya-d-b span{display:none}
+  .tya-n-g{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .tya-f-d.tya-f-d{width:34px;height:34px}
+}

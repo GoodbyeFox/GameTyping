@@ -1,0 +1,134 @@
+/* 《对方正在输入…》 game.css —— 主程序样式（类前缀 ty-）
+   这里只放 core.js 自己输出的东西：问卷弹窗、文件发送、揭晓水印、结局演出、回滚演出、
+   运营工作台里 core 自己拼的几块（外壳和通用部件的样式在 data/ops.css）、IT 报修页。
+   不定义 .ops-* / .adm-* / .ty-pic / .ty-ov* / .ty-art*（分别归 ops.css、admin.css、art.js）。 */
+
+:root{
+  --ty-sans:"Segoe UI Variable Text","Segoe UI","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
+  --ty-serif:"Songti SC","Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,"宋体",serif;
+  --ty-mono:"Cascadia Mono","JetBrains Mono",Consolas,Menlo,"DejaVu Sans Mono","Noto Sans Mono CJK SC",monospace;
+}
+
+/* =====================================================================
+   每小时问卷（员工关怀问卷）
+   ===================================================================== */
+.ty-sv{padding:18px 20px 14px;font:13px/1.7 var(--ty-sans);color:#1f2530;background:#fff}
+.ty-sv-h{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.ty-sv-h>i{flex:none;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#7fd6a8,#2f9e6a);position:relative;box-shadow:0 2px 8px rgba(47,158,106,.28)}
+.ty-sv-h>i::after{content:"";position:absolute;left:8px;right:8px;top:17px;height:2px;border-radius:1px;background:#fff;
+  -webkit-mask:linear-gradient(90deg,#000 0 30%,transparent 30% 36%,#000 36% 64%,transparent 64% 70%,#000 70%);mask:linear-gradient(90deg,#000 0 30%,transparent 30% 36%,#000 36% 64%,transparent 64% 70%,#000 70%)}
+.ty-sv-h b{display:block;font-size:14.5px;font-weight:600;line-height:1.4}
+.ty-sv-h small{display:block;color:#7a8494;font-size:12px}
+.ty-sv-q{margin:0 0 16px;padding:14px 16px;border-radius:10px;background:#f3f6fa;font-size:15px;line-height:1.7;color:#141a24}
+.ty-sv-b{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ty-sv-b .wk-btn{min-width:84px;min-height:32px;padding:0 16px;font:13px var(--ty-sans);cursor:pointer}
+.ty-sv-f{margin:14px -20px -14px;padding:8px 20px;display:flex;justify-content:space-between;gap:12px;background:#f7f8fa;border-top:1px solid #e6e9ef;color:#8a93a1;font-size:11.5px}
+.ty-sv-f span{font-family:var(--ty-mono);font-size:11px;color:#a7aebb}
+.ty-svwin .wk-win-x,.ty-svwin [data-a="close"]{opacity:.45}
+
+/* =====================================================================
+   文件发送（出站）
+   ===================================================================== */
+.ty-send{padding:20px 22px 18px;font:13px/1.7 var(--ty-sans);color:#1f2530;background:#fff}
+.ty-send-t{margin:0 0 12px;font-weight:600}
+.ty-send-bar{height:6px;border-radius:3px;background:#e4e8ef;overflow:hidden}
+.ty-send-bar>i{display:block;width:0;height:100%;border-radius:3px;background:linear-gradient(90deg,#4a8fe0,#2f6fd0);transition:width .5s ease}
+.ty-send-f{margin:10px 0 0;min-height:1.7em;color:#7a8494;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ty-send.ok .ty-send-bar>i{background:#2f9e6a}
+.ty-send.cut .ty-send-bar>i{background:#d8453c;transition:none}
+.ty-send.cut .ty-send-t{color:#c2372f}
+.ty-send.cut .ty-send-f{color:#c2372f;white-space:normal}
+
+/* =====================================================================
+   揭晓之后：桌面右下角的水印（壁纸 wall_know 自带的那一行会被任务栏压住，这里单独放一层）
+   ===================================================================== */
+.wk-wall .ty-ov-wm{visibility:hidden}
+.ty-wm{position:absolute;right:20px;bottom:64px;z-index:0;pointer-events:none;user-select:none;text-align:right;
+  font:13px/1.6 var(--ty-sans);letter-spacing:.04em;color:rgba(255,255,255,.62);text-shadow:0 1px 2px rgba(0,0,0,.35);animation:ty-wm-in 2.4s ease both}
+@keyframes ty-wm-in{from{opacity:0}to{opacity:1}}
+
+/* =====================================================================
+   运营工作台：core 自己拼的几块（颜色跟 ops.css 的变量走，取不到时用后备值）
+   ===================================================================== */
+.ty-hello{line-height:1.9}
+.ty-hello b{margin-right:6px;font-size:15px}
+.ty-fin{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-color:var(--ops-brand,#f2622e);background:var(--ops-brand-bg,#fff3ec)}
+.ty-fin .ops-btn{margin:0}
+.ty-okc{border-color:#bfe6cf;background:var(--ops-ok-bg,#e9f8ef);line-height:1.9}
+.ty-actcard{line-height:1.9}
+.ty-actcard .ops-acts{margin-top:0}
+.ty-actcard .ops-tip{margin:8px 0 0}
+.ty-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.ty-row input{flex:1 1 180px;min-width:0;height:32px}
+.ty-row .ops-btn{margin:0;flex:none}
+
+/* =====================================================================
+   IT 报修 it.niangui.cn —— 一个没人维护的老内网页
+   ===================================================================== */
+.ty-it{min-height:100%;padding:0 0 28px;background:#eef1f5;color:#2a3140;font:13px/1.7 var(--ty-sans);text-align:left}
+.ty-it *{box-sizing:border-box}
+.ty-it-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:14px 24px;background:#33415c;color:#c9d3e6}
+.ty-it-h b{font-size:17px;font-weight:600;color:#fff;letter-spacing:.04em}
+.ty-it-h span{font-size:12px}
+.ty-it>p{max-width:720px;margin:12px auto;padding:0 24px}
+.ty-it a,.ty-it a[data-u]{color:#2f5fb8;cursor:pointer;text-decoration:underline}
+.ty-it-card{max-width:720px;margin:16px auto 0;padding:16px 20px 18px;background:#fff;border:1px solid #d6dbe4;border-radius:4px}
+.ty-it-card h3{margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid #e6e9ef;font:600 14px/1.5 var(--ty-sans);color:#33415c}
+.ty-it-card label{display:block;margin:0 0 12px;color:#5b6475;font-size:12px}
+.ty-it-card input,.ty-it-card textarea{display:block;width:100%;margin-top:4px;padding:6px 9px;border:1px solid #c3cad6;border-radius:3px;background:#fff;color:#1f2530;font:13px/1.6 var(--ty-sans);outline:none;resize:vertical}
+.ty-it-card input:focus,.ty-it-card textarea:focus{border-color:#4a6fb5;box-shadow:0 0 0 2px rgba(74,111,181,.18)}
+.ty-it-btn{height:32px;min-width:88px;padding:0 18px;border:1px solid #2c3a55;border-radius:3px;background:#3d4f73;color:#fff;font:600 13px var(--ty-sans);cursor:pointer}
+.ty-it-btn:hover{background:#4a5f88}
+.ty-it-duty{color:#5b6475}
+.ty-it-duty b{color:#2a3140}
+.ty-it-msg{max-width:720px;margin:16px auto 0;padding:12px 16px;border:1px solid #d6dbe4;border-left:4px solid #8a94a6;border-radius:4px;background:#fff}
+.ty-it-msg.ok{border-left-color:#2f9e6a;background:#f1faf5}
+.ty-it-msg.bad{border-left-color:#d8453c;background:#fdf3f2;color:#a52c25}
+.ty-it-msg small{color:#7a8494}
+.ty-it-foot{max-width:720px;margin:18px auto 0;padding:0 24px;color:#8a93a1;font-size:12px}
+.ty-table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.6}
+.ty-table th{padding:6px 8px;text-align:left;font-weight:500;color:#7a8494;background:#f6f7f9;border-bottom:1px solid #e1e5ec;white-space:nowrap}
+.ty-table td{padding:7px 8px;border-bottom:1px solid #eef0f4;vertical-align:top}
+.ty-table tr:last-child td{border-bottom:0}
+
+/* =====================================================================
+   结局演出：几帧画面 + 逐行字幕
+   ===================================================================== */
+.ty-cine{position:fixed;inset:0;z-index:2147481800;background:#000;opacity:0;transition:opacity .9s ease;cursor:default;user-select:none;overflow:hidden}
+.ty-cine.show{opacity:1}
+.ty-cine.out{opacity:0;pointer-events:none;transition-duration:1.1s}
+.ty-cf{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:5vh 6vw;opacity:0;transition:opacity .8s ease}
+.ty-cf.show{opacity:1}
+.ty-cf-img{flex:0 1 auto;width:min(760px,88vw);max-height:60vh;overflow:hidden;border-radius:4px;background:#050607;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 90px rgba(0,0,0,.8)}
+.ty-cf-img>*{display:block;width:100%}
+.ty-cf.noimg .ty-cf-img{display:none}
+.ty-black{width:100%;height:100%;background:#000}
+.ty-cf-t{flex:none;width:min(760px,88vw);min-height:5.4em;text-align:center;font:17px/1.9 var(--ty-serif);letter-spacing:.06em;color:#e9e6df}
+.ty-cf-t p{margin:0;opacity:0;transform:translateY(4px);transition:opacity .9s ease,transform .9s ease}
+.ty-cf-t p.show{opacity:1;transform:none}
+@media (max-width:640px){.ty-cf{gap:18px;padding:4vh 4vw}.ty-cf-t{font-size:15px}}
+
+/* =====================================================================
+   回滚演出：屏幕一行一行熄灭 → 日志 → 妈的同一句提醒
+   ===================================================================== */
+.ty-roll{position:fixed;inset:0;z-index:2147481700;display:flex;flex-direction:column;pointer-events:auto;cursor:default}
+.ty-roll>i{flex:1 1 0;display:block;background:transparent}
+.ty-roll>i.off{background:#000;box-shadow:0 1px 0 #000}
+.ty-roll.full{background:#000;align-items:center;justify-content:center;gap:28px;padding:6vh 6vw}
+.ty-roll.full>i{display:none}
+.ty-roll-log{width:min(640px,90vw);margin:0;white-space:pre-wrap;font:13px/2 var(--ty-mono);color:#8fa3a0;min-height:16em}
+.ty-roll-mom{width:min(640px,90vw);display:flex;align-items:flex-start;gap:12px;opacity:0;transform:translateY(6px);transition:opacity .8s ease,transform .8s ease}
+.ty-roll-mom.show{opacity:1;transform:none}
+.ty-roll-av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#e8d9c2;color:#5a3d1c;font:600 16px var(--ty-sans)}
+.ty-roll-av>*{width:100%;height:100%}
+.ty-roll-av em{font-style:normal;display:grid;place-items:center}
+.ty-roll-mom b{display:block;margin:0 0 4px;font:12px var(--ty-sans);color:#7f8894}
+.ty-roll-mom p{margin:0;padding:9px 13px;border-radius:4px 14px 14px 14px;background:#fff;color:#1b1f27;font:14px/1.7 var(--ty-sans);min-height:1.7em;max-width:520px}
+.ty-roll-viv{position:fixed;right:18px;bottom:64px;z-index:2147481750;width:min(320px,86vw);padding:12px 14px;border-radius:10px;background:rgba(32,34,40,.94);color:#f1f2f4;font:13px/1.7 var(--ty-sans);box-shadow:0 12px 40px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.ty-roll-viv.show{opacity:1;transform:none}
+.ty-roll-viv b{display:block;margin:0 0 2px;font-size:12px;font-weight:600;color:#9fb6ff}
+
+@media (prefers-reduced-motion:reduce){
+  .ty-cine,.ty-cf,.ty-cf-t p,.ty-roll-mom,.ty-roll-viv,.ty-send-bar>i{transition-duration:.01s}
+  .ty-wm{animation:none}
+}
